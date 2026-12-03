@@ -42,7 +42,7 @@ const run = (args) =>
     env,
     stdio: "inherit",
     windowsHide: true,
-    detached: process.platform !== "win32",
+    detached: process.platform !== "win32" && !process.env.CI,
   });
 const prod = process.argv.includes("--production");
 const migrate = run(

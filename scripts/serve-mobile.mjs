@@ -23,7 +23,13 @@ const mime = {
 };
 const server = http.createServer((req, res) => {
   if (req.url.startsWith("/api/")) {
-    const target = new URL(req.url, process.env.API_URL || (process.env.API_HOST ? `https://${process.env.API_HOST}` : "http://127.0.0.1:4200"));
+    const target = new URL(
+      req.url,
+      process.env.API_URL ||
+        (process.env.API_HOST
+          ? `https://${process.env.API_HOST}`
+          : "http://127.0.0.1:4200"),
+    );
     const upstream = (target.protocol === "https:" ? https : http).request(
       target,
       {
@@ -72,9 +78,12 @@ const server = http.createServer((req, res) => {
   res.setHeader("Cache-Control", "no-cache");
   fs.createReadStream(file).pipe(res);
 });
-server.listen(Number(process.env.PORT || process.env.MOBILE_PORT || 3300), "0.0.0.0", () =>
-  console.log(
-    "Skillora Flutter Web: http://localhost:" +
-      (process.env.MOBILE_PORT || 3300),
-  ),
+server.listen(
+  Number(process.env.PORT || process.env.MOBILE_PORT || 3300),
+  "0.0.0.0",
+  () =>
+    console.log(
+      "Skillora Flutter Web: http://localhost:" +
+        (process.env.MOBILE_PORT || 3300),
+    ),
 );
