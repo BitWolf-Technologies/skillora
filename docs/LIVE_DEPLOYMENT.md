@@ -37,6 +37,8 @@ Native Android/iOS builds are outside this hosting release.
 
 All three Render deployments reached `live`. The current Blueprint plan reports no infrastructure changes. The API origin-host values were explicitly resolved after the initial failed web build; they match the Blueprint's service references. Atlas allows Render Singapore outbound ranges 74.220.52.0/24 and 74.220.60.0/24, rather than public access from every address.
 
+The Blueprint summary still retains `error` from its initial failed sync. Its latest no-changes plan and the three successful service deployment records are the verified current state; consult each service's Deploys page when checking release health.
+
 Remote CI passed lint, TypeScript, the production dependency audit (zero vulnerabilities), Render schema validation, 23 unit/API tests, all three browser workflows, Flutter analysis/unit/widget tests and both frontend production builds.
 
 All three Playwright workflows passed against the live public web origin and Atlas. They exercised instructor course publishing; student discovery/enrollment; original video playback; saved bookmarks; lesson completion; a server-graded 100% quiz; instructor monitoring; admin category/content-report actions; certificate download/reference verification; persisted results after reload; mobile layout/profile validation; dark mode and keyboard dialog dismissal.
