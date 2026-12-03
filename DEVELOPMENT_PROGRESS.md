@@ -69,4 +69,11 @@ Authorization, malformed identifiers/HTML/origins, workspace isolation, enrollme
 - Current local web/API preview: http://localhost:3280 (API port 4380); the default ports are occupied by RetailIQ and were left untouched.
 - Actual compiled Flutter Web demo: http://localhost:3300.
 - MongoDB data persists in .demo/mongo-data-v1 on the stable local replica-set port 27029.
-- Git repository initialized and CI/deployment configuration prepared. No remote repository, cloud services or public production URL have been created; GitHub Actions has not been executed remotely.
+- GitHub published: https://github.com/BitWolf-Technologies/skillora.
+- Render deployed on 2026-12-03: https://skillora-web-bw.onrender.com, https://skillora-mobile-bw.onrender.com and https://skillora-api-bw.onrender.com/api/health. All three deploys reached `live` on application commit `874b998`.
+- Atlas database deployed in the dedicated Skillora project: `skillora-demo`, AWS Singapore, database `skillora`. Migration 001 applied; per-visitor seeds and writes verified. Application user is scoped to this database/cluster; network access allows only Render Singapore egress ranges.
+- Remote GitHub Actions run 47127741376 passed: lint, type checking, production audit (0 vulnerabilities), deployment schema validation, 23 unit/API tests, production builds, three browser workflows, Flutter analysis/tests/build.
+- Live Playwright: all three workflows passed against Render and Atlas (1.5 minutes): course publishing, enrollment, video playback, bookmarks, lesson completion, grading, instructor reporting, admin actions, certificate download/verification, persistence, mobile profile validation and theme/navigation.
+- Live compiled Flutter: student dashboard and secure-cookie session restoration passed at 390px, with zero page errors and no horizontal overflow. Live API checks verified isolated visitors, blocked cross-workspace reads and student course edits, origin rejection, validation and secure HttpOnly cookies.
+- Resolved release issues: incomplete platform-specific dependencies in the Windows lockfile; CI server cleanup hanging after all browser tests passed; initial API origin references incomplete after the first web build failed. The portable lockfile, graceful shutdown and exact public-host configuration are verified.
+- Free services can sleep. Automated cleanup scheduling and managed backups are not provisioned; follow the operations documentation. Native APK/iOS release builds remain unverified as documented above.

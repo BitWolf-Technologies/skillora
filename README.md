@@ -1,5 +1,9 @@
 # Skillora
 
+**Live:** [Web dashboard](https://skillora-web-bw.onrender.com) · [Flutter browser demo](https://skillora-mobile-bw.onrender.com) · [API health](https://skillora-api-bw.onrender.com/api/health)
+
+Select **Try Live Demo** to enter an isolated workspace, then use **Live demo** to switch roles. [Cloud deployment details](docs/LIVE_DEPLOYMENT.md) include the release verification and operating limitations. Free hosting can take longer to wake after inactivity.
+
 A complete mobile-first learning platform demonstration developed by **BIT-WOLF**, with a responsive Next.js learner workspace, instructor course management, administrator tools, a Flutter application and an Express/MongoDB backend.
 
 All people, businesses, ratings and historical activity are fictional. Each visitor receives an isolated, expiring database workspace. No real emails, SMS, push notifications or payments are sent. Certificates are clearly identified demonstrations with no accreditation.
