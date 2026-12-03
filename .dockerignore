@@ -1,0 +1,8 @@
+node_modules
+.git
+.env*
+.demo
+apps/web/.next
+apps/mobile
+test-results
+playwright-report

@@ -1,0 +1,25 @@
+SKILLORA — PROJECT REFLECTION WORKSHEET
+Original fictional learning resource | Demo Project — Developed by BIT-WOLF
+
+Project: Juniper Studio customer onboarding
+
+1. Define the problem
+Who is the customer? What are they trying to achieve? What gets in their way?
+
+2. Write one measurable outcome
+If your solution helps, what will change? How will you measure it?
+
+3. Compare two approaches
+Approach A:
+Approach B:
+Tradeoffs:
+
+4. Plan a small test
+What is the smallest useful thing you can test this week?
+Who will give you feedback?
+
+5. Reflect and improve
+What surprised you?
+What will you change next?
+
+Learning is a process. Keep your notes and revisit them after the next lesson.

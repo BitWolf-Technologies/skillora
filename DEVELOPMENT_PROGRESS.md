@@ -1,0 +1,72 @@
+# Development progress
+
+## Completed features
+
+- Updated the web and Flutter theme on 2026-12-01: Vibrant Violet #7C3AED, Deep Purple #4C1D95, Amber Yellow #FBBF24, Soft Lavender #F5F3FF and Dark Violet #2E1065. Dark mode uses readable companion tones.
+- Palette verification: web/API lint and type checks, Flutter analysis, and both frontend production builds passed. The running web preview's computed theme variables match all five requested colours.
+
+- Next.js learner workspace: onboarding/demo access, personalized dashboard, catalog/category search, filtering/sorting/pagination, course detail/enrollment, resume learning, video/text lessons, resources, bookmarks, timed assessments, feedback/history, progress, certificates, notifications and profile.
+- Instructor workspace: authorized course creation/editing, modules/lessons/resources, quiz builder, draft/published state, learner records, completion/score reporting and question difficulty.
+- Administrator workspace: users/roles/access status, categories, course review, platform analytics and content reports.
+- Flutter learner app using Material 3, Riverpod, GoRouter, Dio, secure native token storage, browser cookie restoration, theme preferences, learning charts and portable management insights.
+- Express/Mongoose REST API with server sessions, bcrypt, Zod validation, tenant/role/ownership checks, CSRF/origin controls, rate limits, Helmet, transactional business operations and audit logs.
+- Seeded private workspaces with 200 students, 12 instructors, 20 courses, 8 categories, 120 original sample lessons and 50 quizzes. Safe reset, session revocation, expiry and orphan cleanup.
+- Original course artwork, branded launcher icons, captioned H.264 introduction, practice worksheet and bundled licensed typography.
+- Migration/seed/cleanup commands, API and architecture documentation, backup/recovery procedures, Render Blueprint, API Dockerfile, Vercel/Atlas/mobile deployment instructions and GitHub Actions.
+
+## Under development
+
+- None. Implementation and local release verification are complete.
+
+## Remaining features
+
+- No application feature implementation is pending. Public hosting and native binary validation require the deployment environments documented below.
+
+## Discovered and resolved issues
+
+- Resolved dependency setup stalls using the available MongoDB binary and Flutter cache; disabled automatic MongoDB download during package installation.
+- Fixed ambiguous browser selectors and Flutter navigation/scroll timing in integration tests.
+- Updated Flutter 3.50 Material imports and SDK constraints; corrected screen syntax and lifecycle issues.
+- Fixed video disposal during lesson changes, result/next-lesson scrolling, session-expiry handling and account-specific cache invalidation.
+- Added progress invalidation when returning from a quiz using Back navigation.
+- Replaced per-enrollment reporting queries with grouped database aggregations.
+- Locked category/course writes to protect reference and enrollment consistency during concurrent changes.
+- Restricted foreign instructor draft previews and removed lesson bodies from bookmark DTOs.
+- Fixed local replica-set restarts with a stable name/port and persistent data directory; verified existing sessions and learning records after a full restart.
+- Bundled the official licensed Roboto fallback in the application to avoid a missing local SDK asset. Replaced unsupported decorative glyphs with bundled Material icons.
+
+## Testing results
+
+| Check                                 | Actual result                                                                                                                                         |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Web/API lint                          | Passed                                                                                                                                                |
+| Web/API TypeScript                    | Passed                                                                                                                                                |
+| Vitest/Supertest                      | 23 passed against an independent real MongoDB replica set                                                                                             |
+| Playwright                            | 3 passed: author/publish/learn/certificate; student/instructor/admin workflow with actual video playback; mobile layout/profile/theme/keyboard dialog |
+| Flutter analysis                      | Passed, no issues                                                                                                                                     |
+| Flutter unit/widget                   | 4 passed                                                                                                                                              |
+| Flutter real API integration          | Passed: discover/enrol/complete lesson, score 100%, return to 22% calculated progress                                                                 |
+| Express and Next.js production builds | Passed                                                                                                                                                |
+| Flutter JavaScript production build   | Passed with local engine assets, branded icons, bundled fonts and licenses                                                                            |
+| Compiled Flutter browser smoke        | Passed: student dashboard rendered, zero runtime errors, zero external requests, no horizontal overflow at 390px                                      |
+| Production dependency audit           | 0 vulnerabilities                                                                                                                                     |
+| Render Blueprint                      | Passed current official JSON-schema validation                                                                                                        |
+| Local restart persistence             | Passed: saved session and calculated progress survived web/API/database restart                                                                       |
+
+Authorization, malformed identifiers/HTML/origins, workspace isolation, enrollment uniqueness, duplicate completion/submission, answer secrecy, attempt expiry/limits, certificate eligibility, sequential access, authorized editing, assessment locking, category integrity, access changes and safe reset are covered by automated tests.
+
+## Known limitations
+
+- Certificates are fictional, with no accreditation. External email/SMS/push/payment services are intentionally not connected; notifications are in-app records.
+- Flutter Web targets JavaScript/CanvasKit. The secure-storage web plugin prevents WebAssembly compilation; this does not block the verified JavaScript build.
+- Android SDK is absent in this Windows environment; APK/App Bundle builds were not run. iOS compilation/signing requires macOS/Xcode and was not run. Platform source projects and build instructions are included. Configure private signing before distribution; the generated local Android release configuration uses a debug key.
+- Full course authoring/admin controls are in Next.js; Flutter provides the learner experience and management insights.
+- Public workspaces expire after 24 hours. Schedule daily cleanup because parent TTL does not cascade. Local rate limits are process-local; use a shared limiter for multiple backend instances.
+- Assessment requirements lock once learners enroll. New curriculum versions should be separate courses.
+
+## Deployment status
+
+- Current local web/API preview: http://localhost:3280 (API port 4380); the default ports are occupied by RetailIQ and were left untouched.
+- Actual compiled Flutter Web demo: http://localhost:3300.
+- MongoDB data persists in .demo/mongo-data-v1 on the stable local replica-set port 27029.
+- Git repository initialized and CI/deployment configuration prepared. No remote repository, cloud services or public production URL have been created; GitHub Actions has not been executed remotely.

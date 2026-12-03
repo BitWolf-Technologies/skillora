@@ -1,0 +1,40 @@
+{
+  "name": "skillora",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"npm run dev -w @skillora/api\" \"npm run dev -w @skillora/web\"",
+    "demo": "node scripts/demo.mjs",
+    "build": "npm run build --workspaces",
+    "typecheck": "npm run typecheck --workspaces",
+    "lint": "npm run lint --workspaces",
+    "test": "npm run test -w @skillora/api",
+    "test:e2e": "playwright test",
+    "db:migrate": "npm run db:migrate -w @skillora/api",
+    "db:seed": "npm run db:seed -w @skillora/api",
+    "db:cleanup": "npm run db:cleanup -w @skillora/api",
+    "demo:mobile": "node scripts/serve-mobile.mjs",
+    "format": "prettier --write \"apps/{api,web}/**/*.{ts,tsx,css,json}\" \"scripts/*.mjs\" \"*.md\" \"docs/*.md\"",
+    "validate:deployment": "node scripts/validate-deployment.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0",
+    "ajv": "^8.20.0",
+    "concurrently": "^9.2.0",
+    "mongodb-memory-server": "^10.3.0",
+    "prettier": "^3.10.1",
+    "yaml": "^2.9.1"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "config": {
+    "mongodbMemoryServer": {
+      "disablePostinstall": true
+    }
+  }
+}

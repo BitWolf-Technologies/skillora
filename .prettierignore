@@ -1,0 +1,9 @@
+node_modules
+.demo
+.next
+dist
+build
+apps/mobile
+package-lock.json
+test-results
+playwright-report

@@ -1,0 +1,76 @@
+services:
+  - type: web
+    runtime: node
+    plan: free
+    region: singapore
+    autoDeployTrigger: checksPass
+    name: skillora-api-bw
+    buildCommand: npm ci --include=dev && npm run build -w @skillora/api
+    startCommand: node apps/api/dist/scripts/migrate.js && npm run start -w @skillora/api
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: MONGOMS_DISABLE_POSTINSTALL
+        value: "1"
+      - key: MONGODB_URI
+        sync: false
+      - key: WEB_HOST
+        fromService:
+          name: skillora-web-bw
+          type: web
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
+      - key: MOBILE_HOST
+        fromService:
+          name: skillora-mobile-bw
+          type: web
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
+      - key: DEMO_PASSWORD
+        generateValue: true
+  - type: web
+    runtime: node
+    plan: free
+    region: singapore
+    autoDeployTrigger: checksPass
+    name: skillora-web-bw
+    buildCommand: npm ci --include=dev && npm run build -w @skillora/web
+    startCommand: npm run start -w @skillora/web -- --port $PORT
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: MONGOMS_DISABLE_POSTINSTALL
+        value: "1"
+      - key: API_HOST
+        fromService:
+          name: skillora-api-bw
+          type: web
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
+  - type: web
+    runtime: node
+    plan: free
+    region: singapore
+    autoDeployTrigger: checksPass
+    name: skillora-mobile-bw
+    buildCommand: bash scripts/build-flutter-web.sh
+    startCommand: node scripts/serve-mobile.mjs
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: API_HOST
+        fromService:
+          name: skillora-api-bw
+          type: web
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
+      - key: MOBILE_HOST
+        fromService:
+          name: skillora-mobile-bw
+          type: web
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
