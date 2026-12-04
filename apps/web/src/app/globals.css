@@ -394,6 +394,13 @@ summary::-webkit-details-marker {
   display: flex;
   flex-direction: column;
   z-index: 40;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+}
+.sidebar > * {
+  flex-shrink: 0;
 }
 .brand {
   display: flex;

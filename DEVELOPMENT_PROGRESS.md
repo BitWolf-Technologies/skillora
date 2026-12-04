@@ -1,5 +1,11 @@
 # Development progress
 
+## Sidebar scrolling update — 2026-12-04
+
+- Enabled vertical scrolling within the fixed sidebar and prevented sidebar content from shrinking on short screens. Scroll containment keeps scrolling at the sidebar's boundary from moving the page.
+- Added a browser regression covering short desktop and mobile viewports, reaching the footer by scrolling, and keyboard access to profile settings.
+- Release checks and live deployment verification are in progress for this update.
+
 ## Completed features
 
 - Updated the web and Flutter theme on 2026-12-01: Vibrant Violet #7C3AED, Deep Purple #4C1D95, Amber Yellow #FBBF24, Soft Lavender #F5F3FF and Dark Violet #2E1065. Dark mode uses readable companion tones.
