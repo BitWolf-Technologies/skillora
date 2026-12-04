@@ -4,7 +4,8 @@
 
 - Enabled vertical scrolling within the fixed sidebar and prevented sidebar content from shrinking on short screens. Scroll containment keeps scrolling at the sidebar's boundary from moving the page.
 - Added a browser regression covering short desktop and mobile viewports, reaching the footer by scrolling, and keyboard access to profile settings.
-- Release checks and live deployment verification are in progress for this update.
+- Verified: local lint, type checking and production build passed; GitHub Actions run 47383248778 passed all quality gates, including all four browser workflows. Render web deployment dep-dc9f6ouc6qcc73fepqf0 reached live on commit 1a45e09.
+- The focused regression passed against https://skillora-web-bw.onrender.com at 1280×500 and 390×500 (20.4 seconds): independent scrolling, visible footer controls and keyboard navigation to profile settings.
 
 ## Completed features
 
